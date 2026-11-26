@@ -1,0 +1,47 @@
+# Uchuu Senkan Yamato (PC Engine Super CD-ROM²) — English Translation
+
+A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
+for the PC Engine Super CD-ROM², by **shadwolf-labs**. Names follow *Star Blazers*.
+
+## Translated
+
+- All dialogue, bridge and battle messages, menus and the analyzer
+- Cockpit monitor labels, damage-control and energy displays, radar names
+- Chapter title cards, the galaxy map and in-scene captions
+- Title logo, opening credits and logo animation, ending card and staff credits
+- English subtitles for every voiced cutscene, the CD-audio narration and the two voiced
+  Wave-Motion Gun sequences during battles
+
+## Patching
+
+Download the two `.xdelta` files and `README.txt` from [`release/`](release/). They apply to the
+**Redump** dump of the game (16 tracks); only Track 02 and Track 16 change, and the audio tracks are untouched.
+`release/README.txt` has step-by-step instructions and the checksums of the files before and after patching.
+
+Requires the Super CD-ROM² System Card 3.0 (tested with the US System Card 3.0 in Geargrafx).
+
+## Notes
+
+- The original game has no pause button. Run + Select together resets the game.
+- The ending stays on its final screen until Run + Select, as in the original.
+
+## Building from source
+
+The tools in [`tools/`](tools/) rebuild the translation from your own copy of the game (Python 3, Pillow, NumPy).
+No game data is included in this repository.
+
+1. Join the Redump tracks into one 2352-byte-sector image named `Uchuu Senkan Yamato (JP).img` in the project
+   folder and extract the data tracks with `tools/extract_tracks.py` (gives `work/track02.bin`). The build also
+   reads the Japanese script catalogue `script/script_master.json` (message text and disc locations), which is
+   not included here because it is the game's own text; `tools/extract.py` is the starting point for it.
+2. `python3 tools/build_script.py . NAME` builds `tools/testNAME.sectors`.
+3. `python3 tools/apply_sectors.py . tools/testNAME.sectors NAME` writes `test_NAME/Yamato_testNAME.cue/.img`.
+
+[`NOTES.md`](NOTES.md) describes the game's formats and the patching techniques;
+[`REVIEW_LOG.md`](REVIEW_LOG.md) records every build and fix.
+
+## Credits
+
+Translation and hacking: shadwolf-labs.
+*Uchuu Senkan Yamato* © Yoshinobu Nishizaki / Human 1992. This is an unofficial fan project, not affiliated
+with the rights holders. Please own the original game.

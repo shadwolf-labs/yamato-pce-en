@@ -1,0 +1,18 @@
+# Game data and build outputs are never committed
+*.img
+*.bin
+*.sub
+*.ccd
+*.cue
+*.chd
+*.iso
+*.state
+*.avi
+*.mp3
+*.wav
+*.sectors
+work/
+script/
+voice_clips/
+test_*/
+__pycache__/
