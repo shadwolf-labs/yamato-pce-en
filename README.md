@@ -3,6 +3,8 @@
 A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
 for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
+**Current version: 1.0** (26 November 2026). Download it from [Releases](../../releases/latest) or the [`release/`](release/) folder.
+
 ## Screenshots
 
 ![Original Japanese title screen next to the English title screen](screenshots/title_comparison.png)
@@ -58,3 +60,7 @@ No game data is included in this repository.
 Translation and hacking: shadwolf-labs.
 *Uchuu Senkan Yamato* © Yoshinobu Nishizaki / Human 1992. This is an unofficial fan project, not affiliated
 with the rights holders. Please own the original game.
+
+## Version history
+
+- **1.0** (2026-11-26): first release.

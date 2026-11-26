@@ -1,5 +1,6 @@
 Uchuu Senkan Yamato (PC Engine Super CD-ROM2) - English translation
 by shadwolf-labs
+Version 1.0 (2026-11-26)
 
 There are two ways to patch, depending on how your copy of the game is laid out. Pick the one that matches.
 Both give exactly the same translated game.
@@ -62,3 +63,6 @@ voiced Wave-Motion Gun sequences during battles.
 NOTES
 - The game has no pause button (the original does not either). Run + Select together resets the game.
 - The ending stays on the final screen until you press Run + Select, as in the original.
+
+VERSION HISTORY
+1.0 (2026-11-26)  First release.
