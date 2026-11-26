@@ -27,7 +27,7 @@ If a patcher reports a checksum error, the track you used is not the Redump one.
 WHAT IS TRANSLATED
 All dialogue, menus, the analyzer, cockpit monitor labels, chapter title cards, the galaxy map, the title logo
 and opening, credits, and English subtitles for every voiced cutscene, the CD-audio narration and the two
-voiced Wave-Motion Gun sequences during battles. Names follow Star Blazers.
+voiced Wave-Motion Gun sequences during battles.
 
 NOTES
 - The game has no pause button (the original does not either). Run + Select together resets the game.

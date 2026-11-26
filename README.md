@@ -1,7 +1,7 @@
 # Uchuu Senkan Yamato (PC Engine Super CD-ROM²) — English Translation
 
 A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
-for the PC Engine Super CD-ROM², by **shadwolf-labs**. Names follow *Star Blazers*.
+for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
 ## Translated
 
