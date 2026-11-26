@@ -20,6 +20,8 @@ def rint(buf, p):
 def window(src, tgt, s0):
     data, inst, addr = bytearray(), bytearray(), bytearray()
     i, n = 0, len(tgt)
+    if bytes(src[:n]) == bytes(tgt):                      # unchanged block: one COPY, no byte-by-byte scan
+        inst += bytes([19]) + vint(n); addr += vint(0); i = n
     while i < n:
         j = i
         while j < n and j < len(src) and src[j] == tgt[j]: j += 1

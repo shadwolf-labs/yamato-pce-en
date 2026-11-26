@@ -1,29 +1,59 @@
 Uchuu Senkan Yamato (PC Engine Super CD-ROM2) - English translation
 by shadwolf-labs
 
+There are two ways to patch, depending on how your copy of the game is laid out. Pick the one that matches.
+Both give exactly the same translated game.
+
 WHAT YOU NEED
-- The Redump dump of the game: "Uchuu Senkan Yamato (Japan)", 16 tracks (.bin files + .cue), serial HMCD 2004.
-  The two files this patch changes must match:
-    Uchuu Senkan Yamato (Japan) (Track 02).bin  CRC32 367d1aaa  MD5 0777805cf86602028ff50c6a1ffd09db
-    Uchuu Senkan Yamato (Japan) (Track 16).bin  CRC32 2d93d7cb  MD5 e1d9203e2bf2d2b98cad5c6a160d2d3e
-- An xdelta patcher: xdelta3, Delta Patcher, xdeltaUI, or Rom Patcher JS (in a web browser).
+- Your copy of the game in one of these two forms (see the checksums below to tell which you have):
+    A) The Redump dump "Uchuu Senkan Yamato (Japan)": 16 tracks (16 .bin files + .cue), serial HMCD 2004.
+    B) A single-file image: one "Uchuu Senkan Yamato (JP).img" holding the whole disc, with a .cue or
+       .ccd/.sub alongside (the TruRip-style dump).
+- An xdelta patcher: Delta Patcher (tested), xdelta3, xdeltaUI, or Rom Patcher JS (in a web browser).
 - To play: an emulator or console with the Super CD-ROM2 System Card 3.0 (tested with the US System Card 3.0).
 
-HOW TO PATCH
+Every patcher above checks the file before patching. If it says the file is "not the right one" or reports a
+checksum error, your file is not the dump that patch is for. Nothing is changed when that happens.
+
+------------------------------------------------------------------------------------------------------------
+A) REDUMP SET (16 .bin tracks)
+
+The two files this patch changes must match:
+    Uchuu Senkan Yamato (Japan) (Track 02).bin  CRC32 367d1aaa  MD5 0777805cf86602028ff50c6a1ffd09db
+    Uchuu Senkan Yamato (Japan) (Track 16).bin  CRC32 2d93d7cb  MD5 e1d9203e2bf2d2b98cad5c6a160d2d3e
+
 1. Copy the whole game folder (keep your original).
 2. In the copy, apply
      "Uchuu Senkan Yamato (Japan) (Track 02).xdelta"  to  "Uchuu Senkan Yamato (Japan) (Track 02).bin"
      "Uchuu Senkan Yamato (Japan) (Track 16).xdelta"  to  "Uchuu Senkan Yamato (Japan) (Track 16).bin"
-   and save each result under the SAME file name as the track it came from (replace it in the copy).
-   With xdelta3 on the command line:
+   Delta Patcher patches the file in place, so the result keeps the same name.
+   With xdelta3 on the command line, save each result under the SAME name as the track it came from:
      xdelta3 -d -s "...(Track 02).bin" "...(Track 02).xdelta" "patched (Track 02).bin"
 3. Load the game's .cue file as usual. The 14 audio tracks are not changed.
 
 Patched results:
     Track 02  CRC32 65e53d40  MD5 eeda1d022610f0b884b5148d5534d03d
     Track 16  CRC32 2034b670  MD5 2edaff6a14ad98450da842ac6d1a5df3
-If a patcher reports a checksum error, the track you used is not the Redump one.
 
+------------------------------------------------------------------------------------------------------------
+B) SINGLE-FILE IMAGE (.img)
+
+The .img must match:
+    Uchuu Senkan Yamato (JP).img  378,568,512 bytes  CRC32 23d40dcc  MD5 ccc3ca57e4c8dc8edc03f40ec0a1cb9a
+(This image is the 16 Redump tracks joined end to end, so the disc contents are identical to set A.)
+
+1. Copy the whole game folder (keep your original).
+2. In the copy, apply "Uchuu Senkan Yamato (Japan) (single-file img).xdelta" to the .img file.
+   Keep the result under the .img's original name. The .cue, .ccd and .sub files are not changed.
+3. Load the .cue (or .ccd) as usual.
+
+Patched result:
+    .img  CRC32 05d66b45  MD5 100a46241f3da975bfa6bbfad17d0aa4
+
+A single-file image with a different size or checksum was made with different settings and will not match.
+Converting it to the Redump layout (set A) and using those patches is the reliable way round that.
+
+------------------------------------------------------------------------------------------------------------
 WHAT IS TRANSLATED
 All dialogue, menus, the analyzer, cockpit monitor labels, chapter title cards, the galaxy map, the title logo
 and opening, credits, and English subtitles for every voiced cutscene, the CD-audio narration and the two

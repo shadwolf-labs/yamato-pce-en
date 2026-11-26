@@ -3,6 +3,12 @@
 A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
 for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
+## Screenshots
+
+![Original Japanese title screen next to the English title screen](screenshots/title_comparison.png)
+
+![A cutscene with English subtitles](screenshots/cutscene_subtitles.png)
+
 ## Translated
 
 - All dialogue, bridge and battle messages, menus and the analyzer
@@ -14,9 +20,16 @@ for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
 ## Patching
 
-Download the two `.xdelta` files and `README.txt` from [`release/`](release/). They apply to the
-**Redump** dump of the game (16 tracks); only Track 02 and Track 16 change, and the audio tracks are untouched.
-`release/README.txt` has step-by-step instructions and the checksums of the files before and after patching.
+Download the patch for your copy of the game, plus `README.txt`, from [`release/`](release/):
+
+| Your copy of the game | Patch file(s) |
+|---|---|
+| **Redump** dump, 16 `.bin` tracks + `.cue` (recommended) | `(Track 02).xdelta` and `(Track 16).xdelta`, applied to those two tracks |
+| **Single-file image**, one `Uchuu Senkan Yamato (JP).img` with `.cue` or `.ccd`/`.sub` | `(single-file img).xdelta`, applied to the `.img` |
+
+Both give exactly the same translated game; the audio is untouched. `release/README.txt` has step-by-step
+instructions and the checksums of the files before and after patching. The patches were tested with
+[Delta Patcher](https://github.com/marco-calautti/DeltaPatcher), which refuses to patch a file that doesn't match.
 
 Requires the Super CD-ROM² System Card 3.0 (tested with the US System Card 3.0 in Geargrafx).
 
