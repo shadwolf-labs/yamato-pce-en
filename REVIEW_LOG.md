@@ -1,65 +1,65 @@
 # Cinematic review log
 
-Build under review: test_ER.
+Status: ALL 47 voiced scenes and the CD-audio tracks reviewed and approved. Released as v1.0 (build test_KK, 2026-11-26).
 
 Naming: "scene N" = the Nth voiced clip, in the order the game plays them (01-47). One cinematic on screen can
 run through several scenes back to back; those are grouped below as we find them.
-Next after the cinematics - CD-audio voice tracks 5, 6, 7, 8, 9 (intro narration, prologue, ending):
-translated in tools/cdda_en.py (53 lines); need a subtitle player per program that plays each track, timed from
-the track start. Two Whisper lines held back until checked by ear: track 7 ~0:44, track 8 ~1:06.
+CD-audio voice tracks 5, 6, 7, 8, 9 (intro narration, prologue, ending): subtitled (tools/cdda_en.py, players per
+program, timed from the track start); the two held-back Whisper lines (track 7 ~0:44, track 8 ~1:06) were
+checked by ear and resolved (see the track 7 / track 8 entries below).
 No theme-song lyric subtitles or title card (decided).
 
 Cinematic groups found so far: scenes 03+04 (count, "Quiet!", "We did it!", "Let's go!", then "Prepare to launch/fire").
 
 | Scene | Clip | Status | Notes |
 |---|---|---|---|
-| 01 | scene01_s00804 | in review (test_BM) | 2nd "But, Leader" removed; "Struggle as they may" reworded; countdown moved 2 s earlier; "flustered" and "Don't panic" end at the cut; start: work/review_01start.state (Episode 1 card, new game from title) |
-| 02 | scene02_s01253 | in review with 01 (test_BM) | Okita line damaged by his shot -> cells marked taken; redraw rule split (cut vs mid-shot) |
+| 01 | scene01_s00804 | APPROVED (test_BU) | 2nd "But, Leader" removed; "Struggle as they may" reworded; countdown moved 2 s earlier; "flustered" and "Don't panic" end at the cut |
+| 02 | scene02_s01253 | APPROVED (test_BU) | Okita line damaged by his shot -> cells marked taken; redraw rule split (cut vs mid-shot) |
 | 03 | scene03_s01641 | APPROVED (with 04), test_BJ | count retimed, "2900" ends at the cut, "Oh! We did it!" merged, 2nd "Yeah!" fixed, "Quiet!" earlier, "Yeah!" added, colour/sprite-layer/mouth-box fixes |
 | 04 | scene04_s02073 | APPROVED (with 03), test_BJ | lines shown earlier by measured clock lag; fake end "Lift off!" removed |
-| 05 | scene05_s03152 | not yet reviewed | |
-| 06 | scene06_s04072 | not yet reviewed | |
-| 07 | scene07_s04548 | not yet reviewed | |
-| 08 | scene08_s05166 | not yet reviewed | |
-| 09 | scene09_s06231 | not yet reviewed | |
-| 10 | scene10_s06589 | not yet reviewed | |
-| 11 | scene11_s07103 | not yet reviewed | |
-| 12 | scene12_s07461 | not yet reviewed | |
-| 13 | scene13_s07752 | not yet reviewed | |
-| 14 | scene14_s09555 | not yet reviewed | |
-| 15 | scene15_s10117 | not yet reviewed | |
-| 16 | scene16_s10546 | not yet reviewed | |
-| 17 | scene17_s10988 | not yet reviewed | |
-| 18 | scene18_s11363 | not yet reviewed | |
-| 19 | scene19_s11772 | not yet reviewed | |
-| 20 | scene20_s13534 | not yet reviewed | |
-| 21 | scene21_s14044 | not yet reviewed | |
-| 22 | scene22_s14396 | not yet reviewed | |
-| 23 | scene23_s15304 | not yet reviewed | |
-| 24 | scene24_s15731 | not yet reviewed | |
-| 25 | scene25_s16026 | not yet reviewed | |
-| 26 | scene26_s16361 | not yet reviewed | |
-| 27 | scene27_s18099 | not yet reviewed | |
-| 28 | scene28_s18345 | not yet reviewed | |
-| 29 | scene29_s18893 | not yet reviewed | |
-| 30 | scene30_s19349 | not yet reviewed | |
-| 31 | scene31_s19854 | not yet reviewed | |
-| 32 | scene32_s20147 | not yet reviewed | |
-| 33 | scene33_s20436 | not yet reviewed | |
-| 34 | scene34_s20656 | not yet reviewed | |
-| 35 | scene35_s21013 | not yet reviewed | |
-| 36 | scene36_s21490 | not yet reviewed | |
-| 37 | scene37_s25861 | not yet reviewed | |
-| 38 | scene38_s26107 | not yet reviewed | |
-| 39 | scene39_s26827 | not yet reviewed | |
-| 40 | scene40_s27305 | not yet reviewed | |
-| 41 | scene41_s27696 | not yet reviewed | |
-| 42 | scene42_s28070 | not yet reviewed | |
-| 43 | scene43_s28671 | not yet reviewed | |
-| 44 | scene44_s31065 | not yet reviewed | |
-| 45 | scene45_s31495 | not yet reviewed | |
-| 46 | scene46_s31929 | not yet reviewed | |
-| 47 | scene47_s32273 | not yet reviewed | |
+| 05 | scene05_s03152 | APPROVED (Nov 21-22 viewings; 1-6 re-confirmed on test_IN) |  |
+| 06 | scene06_s04072 | APPROVED (Nov 21-22 viewings; 1-6 re-confirmed on test_IN) |  |
+| 07 | scene07_s04548 | APPROVED (Nov 21-22 viewings; 1-6 re-confirmed on test_IN) |  |
+| 08 | scene08_s05166 | APPROVED (Nov 21-22 viewings; 1-6 re-confirmed on test_IN) |  |
+| 09 | scene09_s06231 | APPROVED (Nov 21-22 viewings; 1-6 re-confirmed on test_IN) |  |
+| 10 | scene10_s06589 | APPROVED (test_ED) |  |
+| 11 | scene11_s07103 | APPROVED (test_ED) |  |
+| 12 | scene12_s07461 | APPROVED (test_ER) |  |
+| 13 | scene13_s07752 | APPROVED (test_ER) |  |
+| 14 | scene14_s09555 | APPROVED (test_ER) |  |
+| 15 | scene15_s10117 | APPROVED (test_FL) |  |
+| 16 | scene16_s10546 | APPROVED (test_FL) |  |
+| 17 | scene17_s10988 | APPROVED (test_FL) |  |
+| 18 | scene18_s11363 | APPROVED (test_FL) |  |
+| 19 | scene19_s11772 | APPROVED (test_FN) |  |
+| 20 | scene20_s13534 | APPROVED (test_FN) |  |
+| 21 | scene21_s14044 | APPROVED (test_FN) |  |
+| 22 | scene22_s14396 | APPROVED (test_FU) |  |
+| 23 | scene23_s15304 | APPROVED (test_FU) |  |
+| 24 | scene24_s15731 | APPROVED (test_FU) |  |
+| 25 | scene25_s16026 | APPROVED (test_FU) |  |
+| 26 | scene26_s16361 | APPROVED (test_FY) |  |
+| 27 | scene27_s18099 | APPROVED (test_FY) |  |
+| 28 | scene28_s18345 | APPROVED (test_FY) |  |
+| 29 | scene29_s18893 | APPROVED (test_FY) |  |
+| 30 | scene30_s19349 | APPROVED (test_FY) |  |
+| 31 | scene31_s19854 | APPROVED (test_FZ) |  |
+| 32 | scene32_s20147 | APPROVED (test_FZ) |  |
+| 33 | scene33_s20436 | APPROVED (test_GB) |  |
+| 34 | scene34_s20656 | APPROVED (test_GB) |  |
+| 35 | scene35_s21013 | APPROVED (test_GQ) |  |
+| 36 | scene36_s21490 | APPROVED (test_GQ) |  |
+| 37 | scene37_s25861 | APPROVED (test_GQ) |  |
+| 38 | scene38_s26107 | APPROVED (test_GQ) |  |
+| 39 | scene39_s26827 | APPROVED (test_GQ) |  |
+| 40 | scene40_s27305 | APPROVED (test_GT / test_GV) |  |
+| 41 | scene41_s27696 | APPROVED (test_GT / test_GV) |  |
+| 42 | scene42_s28070 | APPROVED (test_GX) |  |
+| 43 | scene43_s28671 | APPROVED (test_GX) |  |
+| 44 | scene44_s31065 | APPROVED (test_HA) |  |
+| 45 | scene45_s31495 | APPROVED (test_HA) |  |
+| 46 | scene46_s31929 | APPROVED (test_HA) |  |
+| 47 | scene47_s32273 | APPROVED (test_HB) |  |
 
 ## test_BO (Nov 21)
 - Survey build (SUBSURVEY=1, test_SV / test_S9 for scene 39) logged, per scene, every 16x16 cell the visible
