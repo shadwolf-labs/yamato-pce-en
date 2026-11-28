@@ -3,7 +3,7 @@
 A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
 for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
-**Current version: 1.0** (26 November 2026). Download it from [Releases](../../releases/latest) or the [`release/`](release/) folder.
+**Current version: 1.1** (27 November 2026). Download it from [Releases](../../releases/latest) or the [`release/`](release/) folder.
 
 ## Screenshots
 
@@ -30,7 +30,7 @@ Download the patch for your copy of the game, plus `README.txt`, from [`release/
 | **Single-file image**, one `Uchuu Senkan Yamato (JP).img` with `.cue` or `.ccd`/`.sub` | `(single-file img).xdelta`, applied to the `.img` |
 
 Both give exactly the same translated game; the audio is untouched. `release/README.txt` has step-by-step
-instructions and the checksums of the files before and after patching. The patches were tested with
+instructions and the checksums of the files before and after patching. The patch format was tested with
 [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher), which refuses to patch a file that doesn't match.
 
 Requires the Super CD-ROM² System Card 3.0 (tested with the US System Card 3.0 in Geargrafx).
@@ -63,4 +63,6 @@ with the rights holders. Please own the original game.
 
 ## Version history
 
+- **1.1** (2026-11-27): opening narration - fixed graphics corruption over the mushroom cloud, subtitles
+  re-timed so each line stays on its own shot.
 - **1.0** (2026-11-26): first release.

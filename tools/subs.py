@@ -33,6 +33,8 @@ MAGIC_AT = 0x7FFA
 CALL_VEC = 0xE03F                            # BIOS call the engine's START wraps: AD_CPLAY (voice), CD_PLAY $E012 (CD-audio scenes)
 CDDA_MODE = False
 SHADOW = {'scene38', 'scene39'}               # scenes whose engine keeps the VDC register shadow $4A (st0_shadow): scene 38's raster IRQ turned our address bytes into VRAM writes; everywhere else it made lines blink (intro, test_KC)
+POSTREG = set() if os.environ.get('NOPOSTREG') else {'track05', 'track06'}   # (test_KR) intro: while POST runs, the nested vblank IRQ's register re-select is pointed away
+                                   # from the VDC (see POST)
 SEIADDR = set()  # was {'track05', 'track06'} (test_KF): fixed the dots but the intro's pictures fell ~1.5 s behind the narration around 80-95 s            # address sets (ST0 #0/#1 + two bytes) run with interrupts off: the intro's raster IRQ landed between the bytes and turned them into VRAM writes (mushroom-cloud sky dotted, test_KE)
 RCR_SAFE = {'track09'}                     # scenes with a raster interrupt on every line: POST with interrupts off, no full checks
 RES_HOOK = 0x5FDF; HOOK_SITE = 0x40E9
@@ -160,6 +162,14 @@ def engine(org, cues_addr, font_m1, y_screen=Y_SCREEN, bss=BSS, cues_bank=0, pos
         _a.items.append(('D', bytes([0x64, 0x4A]) + b''.join(bytes([0x87 + 16 * b, 0x4A]) for b in range(5) if n >> b & 1)))
         _a.items.append(('I', 'ST0', mode, n))
     if SCENE_KEY[:7] in SHADOW: a.st0 = st0_shadow
+    if os.environ.get('STRESS') and SCENE_KEY[:7] in ('track05', 'track06'):   # test only: widen every address set
+        _st = [0]
+        def st0_stress(mode, n, _a=a):
+            _a.items.append(('I', 'ST0', mode, n))
+            if n in (0, 1):
+                _st[0] += 1; L = f'XSTR{_st[0]}'
+                _a.phx(); _a.ldx('imm', 0xC0); _a.label(L); _a.dex(); _a.bne('rel', L); _a.plx()
+        a.st0 = st0_stress
     if split:
         sm = dict(split) if isinstance(split, list) else {split[0]: split[1]}
         real_label = a.label
@@ -940,6 +950,23 @@ def engine(org, cues_addr, font_m1, y_screen=Y_SCREEN, bss=BSS, cues_bank=0, pos
     a.label('H2'); a.clc(); a.adc('imm', font_m1 & 0xFF); a.pha(); a.lda('abs', 'AH'); a.adc('imm', font_m1 >> 8); a.tay(); a.pla(); a.rts()
     # ---- POST (after the scene's frame code) ----
     a.label('POST')
+    if SCENE_KEY[:7] in POSTREG:
+        # the intro's frame code overruns: the next vblank IRQ can come in while POST runs (interrupts on), and its
+        # skip path leaves through $40F8 LDA $4A / STA $0000, re-selecting the game's VDC register. Landing inside one
+        # of our address sets (ST0 #0/#1 + two bytes) it turned our address bytes into VRAM writes at the game's
+        # write address (the mushroom-cloud sky tile $100, user on v1.0). That path changes no VDC register itself
+        # (palette fades, sound), so for POST its STA $0000 becomes STA $2100 (stack page bottom, unused): our register
+        # stays selected. One byte each way; nothing added to the address sets (the intro has no spare cycles:
+        # interrupts off / any per-set cost made its pictures lag, test_KF/KL/KN/KO; a hook 0.8 s, test_KP)
+        # BUT shots with the raster interrupt on (the mushroom cloud's shimmer: one IRQ a line, VDC CR shadow $4B bit 2)
+        # leave through the same exit after selecting BXR ($07) and writing only its low byte: with the re-select
+        # skipped our next high byte became BXR's (the picture slid 768 px, test_KR/KW from boot); with it, the
+        # re-select hit our address sets (v1.0's dotted sky). On those shots POST runs with interrupts off (as track 9).
+        a.lda('zp', 0x4B); a.and_('imm', 0x04); a.beq('rel', 'POSTV')
+        a.php(); a.sei(); a.jsr('abs', 'POSTR'); a.plp(); a.rts()
+        a.label('POSTV')
+        a.lda('imm', 0x21); a.sta('abs', 0x40FC); a.jsr('abs', 'POSTR'); a.stz('abs', 0x40FC); a.rts()
+        a.label('POSTR')
     if SCENE_KEY[:7] in SHADOW:
         a.lda('zp', 0x4A); a.pha(); a.jsr('abs', 'POSTW'); a.pla(); a.sta('zp', 0x4A); a.rts()
         a.label('POSTW')
@@ -1492,10 +1519,11 @@ CDDA_LOSS = {7: [(8.6, 16 / FPS), (14.5, 15 / FPS)], 9: [(17.94, 14 / FPS)],
                                              # with interrupts off; CPU-bound, so the same on hardware (measured CLK vs frames, test_HD)
 CDDA_LEAD = {5: 40, 6: 40, 7: 40, 8: 40, 9: 40}                          # per track: prepare frames (default LEAD 90), shorter where blacks come thick
 CDDA_BLACKS = {7: [(8.59, 8.87), (14.47, 14.74)], 9: [(17.94, 18.19), (42.47, 46.0)],
-               5: [(10.71, 12.56), (23.22, 24.41), (32.13, 32.23), (36.50, 36.97), (55.14, 55.74), (78.58, 79.0), (88.10, 88.90),
-                   (93.56, 94.91), (110.9, 116.0)],
-               6: [(15.58, 16.03), (18.17, 18.35), (21.72, 21.83), (27.34, 27.71), (35.20, 35.65), (45.28, 45.56), (55.29, 55.35),
-                   (56.09, 56.92), (64.66, 66.48), (71.57, 71.92), (81.35, 81.65), (82.71, 82.95), (85.95, 86.08), (88.0, 93.0)],   # black-screen loads (track s, from recordings)
+               5: [(10.67, 12.90), (23.08, 24.78), (33.21, 33.56), (37.84, 38.29), (56.48, 57.33), (62.13, 62.82), (79.92, 80.32),
+                   (87.60, 88.80), (94.97, 96.52), (112.02, 116.87)],   # intro: measured from boot (rec_KW_bootfull; 87.6-88.8 white)
+                   # (jump-state values were: 10.71-12.56, 23.22-24.41, 32.13, 36.50, 55.14, 78.58, 88.10-88.90, 93.56-94.91, 110.9)
+               6: [(15.67, 16.10), (18.25, 18.42), (21.72, 21.83), (27.43, 27.78), (35.29, 35.72), (45.36, 45.63), (55.29, 55.35),
+                   (56.21, 57.02), (64.78, 66.85), (71.70, 72.04), (81.35, 81.65), (82.71, 82.95), (85.95, 86.08), (88.0, 93.0)],   # black-screen loads (track s, from recordings)   # to 72 s from boot (rec_KW_bootfull); 21.72 white, 55.29 and after 72 s from jump states
                8: [(5.81, 6.07), (16.26, 16.64), (28.42, 28.57), (31.64, 31.84), (35.05, 35.16), (36.23, 36.41), (39.42, 39.57),
                    (40.91, 41.09), (43.49, 43.77), (45.78, 45.91), (47.25, 47.54), (50.34, 50.62), (55.72, 56.08), (61.47, 61.58),
                    (67.21, 67.38), (68.71, 68.86), (70.73, 70.90), (73.57, 73.88), (82.21, 82.39), (94.41, 94.54), (99.8, 104.0)]}

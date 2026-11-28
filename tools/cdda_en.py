@@ -1,4 +1,6 @@
 """English subtitles for the CD audio tracks that carry voice (intro narration, ending dialogue).
+Times are seconds from the start of the track. Intro (tracks 5/6) retimed against a run from boot (test_KU,
+work/boot_5012.state): jump-state pictures run up to ~1 s apart from boot.
 Times are seconds from the start of the track (from the user's Whisper .srt, voice_clips/trackNN.srt).
 Whisper misreadings corrected: 遊星爆弾 (planet bombs), 大マゼラン星雲, 干上がった, 佐渡先生, ヤマト捕捉, デスラー砲,
 回避失敗, まっしぐら. Dropped: "ご視聴ありがとうございました" (Whisper's stock line over music at track ends) and the
@@ -9,20 +11,20 @@ CDDA = {
      (17.70, 19.60, "The universe is alive."),
      (25.25, 28.95, "Our galaxy, home to our sun,_is teeming with life too."),   # (voice 24.35: black 23.22-24.41)
      (30.25, 31.90, "But now, the Earth"),                 # black 32.13
-     (33.05, 34.10, "faced its final days."),
-     (37.80, 39.40, "The oceans had boiled away,"),         # (voice 37.35: black 36.50-36.97)
-     (39.50, 41.50, "and all life on the surface_had perished."),
+     (33.70, 35.00, "faced its final days."),            # boot: black 33.21-33.59 (galaxy -> planet)
+     (38.45, 39.75, "The oceans had boiled away,"),     # boot: black 37.88-38.33, red surface 38.35         # (voice 37.35: black 36.50-36.97)
+     (39.85, 41.60, "and all life on the surface_had perished."),   # (oceans shows from ~38.8: no prep during the load)
      (42.40, 45.00, "The few surviving humans_had fled underground,"),
      (45.10, 48.10, "barely clinging to life."),
-     (62.50, 64.50, "The year is 2199."),
+     (62.95, 64.70, "The year is 2199."),                # boot: black 62.17-62.86
      (65.50, 68.90, "From the Large Magellanic_Cloud beyond our galaxy,"),
      (69.00, 72.80, "the Gamilas set up_a forward base on Pluto"),
      (73.50, 77.90, "and attacked Earth at random_with planet bombs."),       # black 78.58
-     (79.85, 82.30, "Humanity went underground_and fought desperately,"),     # (voice 78.95)
-     (82.90, 85.40, "but the Gamilas attacked_without mercy,"),
+     (80.45, 82.45, "Humanity went underground_and fought desperately,"),   # boot: black 79.96-80.36, cut 80.37     # (voice 78.95)
+     (82.90, 85.05, "but the Gamilas attacked_without mercy,"),   # boot: explosion shot 85.23 (clears ~0.15 s after the end)
      (85.50, 87.45, "demanding that the people_of Earth become slaves."),     # load at 88.1-88.9; was to 87.80: blinked off at ~87.5 and came back onto the mushroom cloud (user)
-     (91.65, 93.00, "As the Earth Defense Force_lost its strength,"),         # cut 93.2, black 93.56-94.91
-     (95.90, 99.20, "its last hope was_the Earth Defense Fleet."),
+     (91.65, 94.10, "As the Earth Defense Force_lost its strength,"),   # boot: mushroom cloud to ~94.7 (user: went too quickly)         # cut 93.2, black 93.56-94.91
+     (96.65, 99.20, "its last hope was_the Earth Defense Fleet."),   # boot: black 95.00-96.56
      (99.65, 102.30, "But before the mighty_Gamilas fleet,"),
      (102.65, 107.30, "the fleet was driven to the_brink of annihilation.")],
  6: [(1.50, 5.90, "The planet bombs' radiation_had polluted the surface,"),
@@ -33,9 +35,9 @@ CDDA = {
      (22.90, 25.20, "in the same Magellanic Cloud_as Gamilas,"),
      (25.30, 27.10, "Queen Starsha sent humanity_a message of salvation."),   # black 27.34
      (29.65, 31.35, "A radiation remover,_the Cosmo DNA,"),           # cut 31.46
-     (31.55, 34.95, "awaited them on Iscandar."),                      # black 35.2
+     (31.65, 34.95, "awaited them on Iscandar."),                      # black 35.2
      (37.10, 41.10, "Using Iscandar's plans for_a Wave-Motion Engine,"),   # cut 41.27
-     (41.40, 45.00, "the Defense Force began work_on a final space battleship."),   # black 45.28
+     (42.10, 45.00, "the Defense Force began work_on a final space battleship."),   # boot: load at 41.36 drew over a line shown before ~42.0 (fragments + blink)   # black 45.28
      (46.40, 49.85, "On the seabed off Kyushu,_drained by the planet bombs,"),
      (50.20, 54.95, "the battleship Yamato became_the Space Battleship Yamato,"),   # cut (load) 55.29
      (57.75, 60.00, "bound for Iscandar,_148,000 light-years away."),  # (voice 54.6: black 56.09-56.92)

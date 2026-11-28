@@ -963,3 +963,62 @@ the CD-audio ending dialogue (after the last gameplay) not reviewed in this pass
   in time, gone before the firing cutscene, which then plays normally. Episode 6: built, NOT seen.
 - Same build: gameplay-clip lines moved to the cutscene subtitle height (Y_GAME = Y_SCREEN, user) and centred for
   the 256-px gameplay screen (sprite x +16; cutscenes are 224 px). User: "looks outstanding". Episode 6 still unseen.
+
+## Intro mushroom-cloud sky corruption after v1.0 — build test_KR (2026-11-27)
+- User (v1.0 / test_KK, played from boot): mushroom-cloud shot with a grid of "fire" tiles over the sky
+  (state: test_KK/corrupted mushroom cloud.state). Sky tile $100 held $57E0 $0FE0 $0FD4 $0FD4 $0F80 $0F80 $0F2C: our
+  SAT-entry addresses (SATB $0F00 + 4n) written as pixel data.
+- Cause: the intro's frame code overruns into the next vblank. That nested IRQ ($6F set) takes the skip path and
+  leaves through $40F8 LDA $4A / STA $0000, re-selecting the game's VDC register (2). POST runs after the game's CLI, so
+  landing between our ST0 #0 and the two address bytes made them VRAM writes at the game's write address. KG's retime
+  only dodged it on the jump-state timing.
+- Tried (recorded from work/intro_t5_KK.state = jump/intro_t5 with KK's CRC; pictures compared with rec_KK_intro):
+  KL interrupts off around each address set + $4A=2 in POST -> pictures 3.7 s late; KM $4A=2 only -> same timing;
+  KN interrupts off only -> late; KO same cycles without SEI -> late (it is cycle cost, not the masking: the intro
+  has no spare time); KP PC-checking hook on $40FA -> 0.8 s late.
+- Fix (tools/subs.py POSTREG = {'track05','track06'}): for the duration of POST the skip path's STA $0000 becomes
+  STA $2100 (one byte, $40FC = $21 / back to $00), so a nested IRQ leaves our selected register alone. That path
+  writes no VDC register itself (palette fades $4600/$46AC/$47ED/$48EE, random $5260, sound $8AC5).
+- rec_KR_intro vs rec_KK_intro: every shot change within 1 frame, 72 vs 73 subtitle changes.
+- Stress test (env STRESS=1: a ~1000-cycle delay inside every address set, so nested IRQs land in them all the time):
+  test_KS (no fix) -> dashed lines over the Gamilas planet, blocks on the city shot, subtitle engine broken;
+  test_KT (fix) -> planet, red surface, city, Earth all clean, subtitles shown.
+- User asked about lines on the left buildings of the city shot: JP disc (jump_jp/intro_t5.state, new) frame vs KR:
+  0 pixels differ - original art.
+
+## Intro retimed for a run from boot — build test_KW (2026-11-27)
+- User (on KR, from boot): "faced its final days." over the galaxy fade and the planet; "The oceans had boiled away,"
+  over the planet and the red surface. Same in v1.0/KK from boot (rec_KK_bootintro = rec_KR_bootintro frame for frame):
+  the intro had been timed on jump states (work/jump/intro_t5), where the pictures fall up to ~1 s apart from a boot.
+- New: work/boot_5012.state (KR booted, run+run, 5012 frames: the attract credits, before the narration program loads;
+  the narration starts by itself after the title idles). work/boot_scan.py maps the shown lines and the blacks/cuts of
+  a recording to track time (origins: t5 19.38 s, t6 136.62 s into a recording from boot_5012); work/flash_scan.py
+  lists anything in the subtitle band for under 0.25 s.
+- cdda_en (track s): t5 "faced its final days." 33.70-35.00 (black 33.21-33.59); "The oceans had boiled away," 38.45-39.75
+  (shows from ~38.8: no prep during the load) and "and all life..." 39.85-41.60; "The year is 2199." 62.95-64.70;
+  "Humanity went underground..." 80.45-82.45 (cut 80.37); "but the Gamilas..." ends 85.05 (explosion shot 85.23, a
+  line clears ~0.15 s after its end); "its last hope..." 96.65 (black 95.00-96.56; it blinked in the black on KR).
+  t6 "awaited them on Iscandar." 31.65 (cut 31.55); "the Defense Force began work..." 42.10 (the load at 41.36 drew over
+  it: fragments + blink on KR/v1.0).
+- rec_KW_bootfull: every line on its own shot (contact sheets checked), flash_scan: none. The white-flash shots (planet
+  bomb 83.7-85.2, Iscandar's light t6 20.7-21.8) are one shot fading to white: lines left across them.
+
+## Mushroom cloud replaced by a slid picture; KR's fix incomplete — build test_KY (2026-11-27)
+- User (KW, from boot): after the mushroom cloud a "fried" picture (orange arc, blue disc, pink blob, rocks) with lines
+  through it; "As the Earth Defense Force lost its strength," too short. JP from boot (jump_jp/boot_5012.state, new;
+  rec_JP_bootfull2): mushroom cloud to the black, then the fleet - that picture is never shown. KR/KW from boot: BXR
+  (VDC $07) = $0311 instead of $0010: the screen slid 768 px onto an old picture's tiles. Jump-state runs never show it
+  (all earlier intro checks were on jump states).
+- Cause: the mushroom shot runs a raster IRQ on every line (CR $CC: bit 2; shadow $4B) - the shimmer: $4E69 sets RCR,
+  writes BXR's LOW byte only, leaves through $40F8 (LDA $4A / STA $0000). KR skipped that re-select during POST, so
+  BXR stayed selected and our next high byte became BXR's. In v1.0 the re-select (to 2) landed in our address sets:
+  the dotted sky the user first reported (reproduced from boot: KK at 6700 frames from boot_5012).
+- Fix (subs.py POST wrapper for track05/06): if $4B bit 2 (raster on) POST runs with interrupts off (as track 9);
+  otherwise the KR one-byte change (only the vblank skip path can come in, and it touches no VDC register).
+- CDDA_BLACKS track 5 / track 6 (to 72 s) replaced with values from boot (the build check now warns on the prepare
+  window of several lines near blacks - the same as v1.0's lines on a boot run; runtime clean).
+- cdda_en t5 "As the Earth Defense Force..." 91.65-94.10 (user: too quick; the mushroom shows to ~94.7 from boot).
+- New check work/vs_jp.py: every frame of ours (picture rows, subtitle band out) must have a near-identical JP frame
+  within +-1.5 s. rec_KW_bootfull: frames 6624-6849 flagged (the slid picture); rec_KY_bootfull: 13000/13000 matched;
+  flash_scan none. Mushroom shot vs JP: same picture, shimmer phase slightly different (late raster lines while POST
+  has interrupts off), no tears.
