@@ -3,6 +3,8 @@
 A complete English fan translation of *Uchuu Senkan Yamato* (宇宙戦艦ヤマト, Human, 1992, serial HMCD 2004)
 for the PC Engine Super CD-ROM², by **shadwolf-labs**.
 
+**Also known as:** Space Battleship Yamato, Star Blazers. **Platform:** PC Engine CD (TurboGrafx-CD / TurboGrafx-16 CD).
+
 **Current version: 1.1** (27 November 2026). Download it from [Releases](../../releases/latest) or the [`release/`](release/) folder.
 
 ## Screenshots
